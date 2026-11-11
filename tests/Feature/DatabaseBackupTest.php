@@ -136,6 +136,17 @@ class DatabaseBackupTest extends TestCase
         $this->assertNotEmpty($this->documents());
     }
 
+    public function test_an_almost_empty_database_is_still_backed_up()
+    {
+        $this->fakeMysqldump(bytes: 10);
+
+        $this->artisan('backup:database')->assertExitCode(0);
+
+        $sent = $this->documents();
+        $this->assertCount(1, $sent);
+        $this->assertLessThan(1024, strlen($sent[0]['contents']));
+    }
+
     public function test_a_failed_dump_is_reported_to_telegram_and_rethrown()
     {
         $this->fakeMysqldump(fail: true);
@@ -163,11 +174,11 @@ class DatabaseBackupTest extends TestCase
         $this->assertDirectoryDoesNotExist(storage_path('backup'));
     }
 
-    private function fakeMysqldump(bool $fail = false): void
+    private function fakeMysqldump(bool $fail = false, int $bytes = 3000): void
     {
         $body = $fail
             ? 'echo "Access denied for user" >&2; exit 2'
-            : 'head -c 3000 /dev/urandom | base64';
+            : "head -c {$bytes} /dev/urandom | base64";
 
         File::put($this->bin . '/mysqldump', "#!/bin/sh\necho \"pwd=\$MYSQL_PWD \$*\" >> \"$this->bin/calls.log\"\n{$body}\n");
         chmod($this->bin . '/mysqldump', 0755);

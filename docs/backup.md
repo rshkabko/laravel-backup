@@ -28,7 +28,7 @@ storage/backup/<time>/2026_03_05_14_37.zip # both files, Y_m_d_H_i
 ```
 
 - The password goes to `mysqldump` through `MYSQL_PWD`, never in the command line.
-- An empty dump file, a non-zero `mysqldump` exit or a zip under 1024 bytes fails the run.
+- An empty dump file, a non-zero `mysqldump` exit or an empty or unwritable zip fails the run; a small zip of an almost empty database is sent as usual.
 - `storage/backup` is deleted before and after every run, success or failure.
 
 ## Telegram messages

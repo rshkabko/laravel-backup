@@ -53,8 +53,9 @@ class DatabaseBackup extends Command
             $zip_path = $filesController->zipping();
             $zip_size = file_exists($zip_path) ? filesize($zip_path) : 0;
             $this->comment("Zip size: {$zip_size} bytes");
-            if ($zip_size < 1024) {
-                throw new \RuntimeException("Backup zip is suspiciously small ({$zip_size} bytes)");
+            // Only an empty zip fails: a fresh app's whole database zips to a few hundred bytes.
+            if ($zip_size === 0) {
+                throw new \RuntimeException("Backup zip is empty: {$zip_path}");
             }
 
             if (config('backup.telegram.enabled')) {

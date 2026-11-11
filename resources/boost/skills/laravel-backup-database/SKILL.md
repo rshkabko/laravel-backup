@@ -1,6 +1,6 @@
 ---
 name: laravel-backup-database
-description: "Flamix laravel-backup database run. Use when scheduling or debugging backup:database, BACKUP_TELEGRAM_BOT_TOKEN, BACKUP_TELEGRAM_CHAT_ID, BACKUP_TELEGRAM_CHUNK_SIZE, backup.database.ignore, or restoring a .zip.001 split backup. Also use for the symptoms: no backup arrives in Telegram although the command succeeds, «mysqldump failed», «Dump file is empty», «Backup zip is suspiciously small», ignored tables still in the dump, the wrong database dumped, files under storage/backup disappearing, a backup too big for Telegram. Skip for Telegram log alerts (telegram-log-delivery) and for file or storage-disk backups, which this package does not do."
+description: "Flamix laravel-backup database run. Use when scheduling or debugging backup:database, BACKUP_TELEGRAM_BOT_TOKEN, BACKUP_TELEGRAM_CHAT_ID, BACKUP_TELEGRAM_CHUNK_SIZE, backup.database.ignore, or restoring a .zip.001 split backup. Also use for the symptoms: no backup arrives in Telegram although the command succeeds, «mysqldump failed», «Dump file is empty», «Backup zip is empty», ignored tables still in the dump, the wrong database dumped, files under storage/backup disappearing, a backup too big for Telegram. Skip for Telegram log alerts (telegram-log-delivery) and for file or storage-disk backups, which this package does not do."
 ---
 
 # Laravel Backup: the database run
@@ -17,7 +17,7 @@ Full docs: vendor/flamix/laravel-backup/docs/configuration.md and backup.md. Bel
 | Exit 0, nothing in the chat, «Database backup is disabled!» | `BACKUP_ENABLED=false` | Set it to `true` |
 | «mysqldump failed (exit 127)» | No `mysqldump` binary on the server's `PATH` | Install `mysql-client` / `mariadb-client` |
 | «mysqldump failed (exit 2): Access denied» | The default connection's credentials are wrong for `mysqldump`, or the DB user has no grant for the host it connects from | Check `DB_*` env and the user's host grant |
-| «Backup zip is suspiciously small» | The zip is under 1024 bytes: an almost empty database | Expected on a fresh app; it passes once there is data |
+| «Backup zip is empty» or «Cannot write zip» | ZipArchive could not write into storage/backup | Check free disk space and write permission on storage/ |
 | A Telegram 4xx in the error message | Wrong token or chat id, or the bot never got `/start` | Check with `getUpdates` |
 
 ## Traps

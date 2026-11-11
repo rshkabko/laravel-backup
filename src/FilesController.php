@@ -43,12 +43,16 @@ class FilesController
         $files = File::files($this->path());
         $zip = new ZipArchive();
         $zip_path = $this->path(now()->format("Y_m_d_H_i") . '.zip');
-        $zip->open($zip_path, ZipArchive::CREATE | ZipArchive::OVERWRITE);
+        if ($zip->open($zip_path, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+            throw new \RuntimeException("Cannot create zip: {$zip_path}");
+        }
         foreach ($files as $file) {
             $relativeNameInZipFile = basename($file);
             $zip->addFile($file, $relativeNameInZipFile);
         }
-        $zip->close();
+        if (!$zip->close()) {
+            throw new \RuntimeException("Cannot write zip: {$zip_path}");
+        }
 
         return $zip_path;
     }
