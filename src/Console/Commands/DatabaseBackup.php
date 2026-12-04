@@ -93,7 +93,8 @@ class DatabaseBackup extends Command
     private function dump(array $args, string $output, string $host, string $port, string $user, string $pwd): void
     {
         $cmd = array_merge(
-            ['mysqldump', '-h', $host, '-P', $port, '-u', $user],
+            // --no-defaults, and first: a ~/.my.cnf of the system user would override MYSQL_PWD with its own password.
+            ['mysqldump', '--no-defaults', '-h', $host, '-P', $port, '-u', $user],
             $args
         );
 

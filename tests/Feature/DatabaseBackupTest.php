@@ -106,8 +106,8 @@ class DatabaseBackupTest extends TestCase
         $this->artisan('backup:database')->assertExitCode(0);
 
         [$structure, $data] = file($this->bin . '/calls.log', FILE_IGNORE_NEW_LINES);
-        $this->assertSame('pwd=s3cret -h db.local -P 3307 -u shop_user --no-tablespaces --no-data shop', $structure);
-        $this->assertSame('pwd=s3cret -h db.local -P 3307 -u shop_user --no-tablespaces --ignore-table=shop.cache --ignore-table=shop.activity_log shop', $data);
+        $this->assertSame('pwd=s3cret --no-defaults -h db.local -P 3307 -u shop_user --no-tablespaces --no-data shop', $structure);
+        $this->assertSame('pwd=s3cret --no-defaults -h db.local -P 3307 -u shop_user --no-tablespaces --ignore-table=shop.cache --ignore-table=shop.activity_log shop', $data);
     }
 
     public function test_a_zip_over_the_chunk_size_arrives_in_parts_that_restore_by_cat()

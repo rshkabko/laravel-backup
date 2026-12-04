@@ -22,6 +22,7 @@ Full docs: vendor/flamix/laravel-backup/docs/configuration.md and backup.md. Bel
 
 ## Traps
 
+- `--no-defaults` must stay the first argument: without it a `~/.my.cnf` of the system user (a shared host, another site's login) overrides `MYSQL_PWD` and the run fails with «Access denied».
 - The password goes through `MYSQL_PWD`, not `-p`. Do not "fix" it into the argument list: argv shows in `ps`.
 - In tests, `Http::fake()` covers Telegram, but `mysqldump` is a Symfony `Process`, so `Process::fake()` does not. Put a fake `mysqldump` script first on `PATH` (set `putenv`, `$_ENV` and `$_SERVER`), as the package's own tests do.
 

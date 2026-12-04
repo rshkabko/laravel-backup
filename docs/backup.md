@@ -28,6 +28,7 @@ storage/backup/<time>/2026_03_05_14_37.zip # both files, Y_m_d_H_i
 ```
 
 - The password goes to `mysqldump` through `MYSQL_PWD`, never in the command line.
+- `mysqldump` runs with `--no-defaults`: option files (`/etc/mysql`, the system user's `~/.my.cnf`) are not read, so another site's saved login cannot replace the connection's.
 - An empty dump file, a non-zero `mysqldump` exit or an empty or unwritable zip fails the run; a small zip of an almost empty database is sent as usual.
 - `storage/backup` is deleted before and after every run, success or failure.
 
